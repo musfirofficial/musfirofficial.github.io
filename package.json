@@ -1,0 +1,34 @@
+{
+  "name": "musfirofficial",
+  "version": "1.0.0",
+  "description": "![GitHub Metrics](./github-metrics.svg) [![My Skills](https://skillicons.dev/icons?i=arch,aws,azure,bash,css,django,docker,elasticsearch,express,fastapi,figma,firebase,flask,gcp,git,html,ai,js,linux,lua,md,mongodb,mysql,neovim,nextjs,nodejs,notion,npm,obsidian,ps,postgres,postman,powershell,prisma,py,react,redis,regex,replit,sqlite,supabase,tailwind,tensorflow,ts,vercel,vite,vscode&perline=25)](https://skillicons.dev)",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/musfirofficial/musfirofficial.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/musfirofficial/musfirofficial/issues"
+  },
+  "homepage": "https://github.com/musfirofficial/musfirofficial#readme",
+  "dependencies": {
+    "lucide-react": "^1.77.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "autoprefixer": "^10.7.0",
+    "postcss": "^8.5.33",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.3.8"
+  }
+}

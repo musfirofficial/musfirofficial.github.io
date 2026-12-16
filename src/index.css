@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme inline {
+  --text-base: max(1rem, calc(var(--content-size) * 0.8));
+}
+
+@layer base {
+  :root {
+    --content-size: calc(1.125rem - 2pt);
+    @variant min-[400px] { --content-size: calc(1.25rem - 2pt); }
+    @variant sm { --content-size: calc(1.5rem - 2pt); }
+    @variant md { --content-size: calc(1.625rem - 2pt); }
+    @variant lg { --content-size: calc(1.875rem - 2pt); }
+
+    --font-serif: "Crimson Pro", Georgia, serif;
+    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #faf9f8;
+    color: #161616;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  .font-body {
+    font-family: var(--font-sans);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #faf9f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+@layer components {
+  .hero-heading, .page-heading, .section-heading {
+    --hero-size: calc(2.25rem - 2pt);
+    @variant sm { --hero-size: calc(3rem - 2pt); }
+    @variant md { --hero-size: calc(3.75rem - 2pt); }
+    @variant lg { --hero-size: calc(68px - 2pt); }
+    @variant xl { --hero-size: calc(76px - 2pt); }
+    font-size: calc(var(--hero-size) * 0.8);
+    @apply leading-[1.12] tracking-tight text-neutral-900;
+  }
+
+  .hero-heading {
+    font-size: var(--hero-size);
+    @apply tracking-[-0.025em] sm:leading-[1.1];
+  }
+
+  .primary-copy {
+    font-size: var(--content-size);
+  }
+
+  .subsection-heading {
+    @apply text-2xl leading-tight tracking-tight text-neutral-900 sm:text-3xl md:text-4xl;
+  }
+}
+
+@layer components {
+  .contact-action {
+    @apply inline-flex items-center gap-2.5 rounded-full bg-neutral-100 px-6 py-3.5 font-medium text-neutral-900 transition-colors hover:bg-neutral-700 hover:text-white focus-visible:bg-neutral-700 focus-visible:text-white sm:px-8 sm:py-4 sm:text-lg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-heading {
+    animation: headline-settle 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hero-heading > span {
+    animation: ink-in 480ms ease-out both;
+  }
+
+  .hero-heading > span + span {
+    animation-delay: 90ms;
+  }
+
+  .hero-actions {
+    animation: ink-in 360ms 160ms ease-out both;
+  }
+
+  .page-heading,
+  [data-appear="text"].has-appeared {
+    animation: ink-in 300ms ease-out;
+  }
+
+  [data-appear="project"].has-appeared {
+    animation: photo-reveal 680ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes ink-in {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@keyframes headline-settle {
+  from { transform: translateY(0.15em); }
+  to { transform: translateY(0); }
+}
+
+@keyframes photo-reveal {
+  from {
+    clip-path: inset(2% 1% 10% 1% round 0.375rem);
+    transform: scale(1.025);
+  }
+  to {
+    clip-path: inset(0 round 0.375rem);
+    transform: scale(1);
+  }
+}
